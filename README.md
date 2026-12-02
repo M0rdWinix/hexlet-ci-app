@@ -47,4 +47,4 @@ This repository is created and maintained by the team and the community of Hexle
 
 CI training
 
-ci-training3
+ci-training
