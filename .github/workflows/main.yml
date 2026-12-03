@@ -6,6 +6,7 @@ on:
     branches: [main]
   workflow_dispatch:
 jobs:
+  run: exit 1
   check:
     runs-on: ubuntu-26.04
     steps:
