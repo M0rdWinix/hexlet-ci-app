@@ -2,6 +2,9 @@
 node = "26"
 pnpm = "12"
 
+[tasks.serve-demo]
+run = "node demo-server.js"
+
 [tasks.setup]
 run = "pnpm install --frozen-lockfile"
 
