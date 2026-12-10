@@ -6,7 +6,7 @@ on:
     branches: [main]
   workflow_dispatch:
 jobs:
-  check:
+  lint:
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7.0.1
