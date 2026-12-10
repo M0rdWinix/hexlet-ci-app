@@ -39,7 +39,7 @@ jobs:
        cancel: server
 
   parallel-demo:
-    needs: lint
+    needs: [lint, server-demo]
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@v7.0.1
