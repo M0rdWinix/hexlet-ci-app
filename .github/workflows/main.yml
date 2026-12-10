@@ -20,23 +20,6 @@ jobs:
       - name: Test
         run: mise run test
 
-  parallel-demo:
-    runs-on: ubuntu-26.04
-    steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: jdx/mise-action@v5.6.0
-      - run: mise run setup
-      - name: Test
-        id: tests
-        background: true
-        run: mise run test
-      - name: Lint
-        run: mise run lint
-      - name: Wait for tests
-        wait: tests
-      - name: Wait for remaining work
-        wait-all: 
-
   server-demo:
     runs-on: ubuntu-26.04
     steps:
@@ -54,3 +37,21 @@ jobs:
        run: test "$(curl --fail --silent http://127.0.0.1:3000/)" = ready
      - name: Stop demo server
        cancel: server
+
+
+  parallel-demo:
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: jdx/mise-action@v5.6.0
+      - run: mise run setup
+      - name: Test
+        id: tests
+        background: true
+        run: mise run test
+      - name: Lint
+        run: mise run lint
+      - name: Wait for tests  
+        wait: tests
+      - name: Wait for remaining work
+        wait-all: 
